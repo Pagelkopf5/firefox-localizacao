@@ -17,7 +17,20 @@ A simulação começa ligada nos sites compatíveis, inclusive na primeira visit
 
 Balneário Camboriú vem selecionada por padrão. Também é possível escolher São Paulo, Curitiba, Florianópolis ou editar as coordenadas. Cada cidade usa um ponto de referência aproximado.
 
-A extensão atua na API JavaScript de geolocalização da página principal em contexto seguro. A localização estimada por IP e as páginas restritas pelo Firefox seguem o comportamento normal do navegador.
+A extensão atua na API JavaScript de geolocalização da página e de iframes compatíveis em contexto seguro. A localização estimada por IP e as páginas restritas pelo Firefox seguem o comportamento normal do navegador.
+
+## Verificar a localização retornada
+
+Em um site HTTPS, depois de recarregar a aba, execute no console:
+
+```js
+navigator.geolocation.getCurrentPosition(
+  ({ coords }) => console.log(coords.latitude, coords.longitude),
+  console.error
+)
+```
+
+O padrão é `-26.9906 -48.6348`. Se o console mostra essas coordenadas e o site mostra outra cidade, o site pode estar usando a localização aproximada pelo IP ou uma localização já salva.
 
 ## Empacotamento
 
@@ -25,5 +38,5 @@ Crie um ZIP com os arquivos de dentro de `extension/` na raiz do pacote e use a 
 
 ```bash
 cd extension
-python -m zipfile -c ../firefox-localizacao.xpi manifest.json settings.js geolocation.js popup.html popup.css popup.js
+python -m zipfile -c ../firefox-localizacao.xpi manifest.json settings.js page-settings.js geolocation.js popup.html popup.css popup.js
 ```

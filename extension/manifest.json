@@ -1,19 +1,50 @@
 {
   "manifest_version": 3,
   "name": "Localização Local",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Simula coordenadas da Geolocation API em sites selecionados.",
-  "permissions": ["storage", "activeTab"],
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
   "browser_specific_settings": {
-    "gecko": { "id": "firefox-localizacao@pagelkopf5.local", "strict_min_version": "115.0" }
+    "gecko": {
+      "id": "firefox-localizacao@pagelkopf5.local",
+      "strict_min_version": "128.0"
+    }
   },
   "action": {
     "default_title": "Localização Local",
     "default_popup": "popup.html"
   },
-  "content_scripts": [{
-    "matches": ["https://*/*", "http://*/*"],
-    "js": ["settings.js", "geolocation.js"],
-    "run_at": "document_start"
-  }]
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "settings.js",
+        "page-settings.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "geolocation.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ]
 }
