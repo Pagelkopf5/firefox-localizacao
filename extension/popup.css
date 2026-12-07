@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light dark;
+  font: 14px system-ui, sans-serif;
+  color: CanvasText;
+  background: Canvas;
+}
+
+body { width: 320px; margin: 0; padding: 18px; box-sizing: border-box; }
+header { padding-bottom: 12px; border-bottom: 1px solid GrayText; margin-bottom: 12px; }
+h1 { font-size: 19px; margin: 0; }
+p { margin: 6px 0 0; overflow-wrap: anywhere; }
+fieldset { display: grid; gap: 8px; padding: 0; margin: 0; border: 0; }
+label { font-weight: 600; }
+.toggle { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.coordinates { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.coordinates input { margin-top: 5px; }
+select, input:not([type="checkbox"]), button {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid GrayText;
+  border-radius: 6px;
+  padding: 8px;
+  font: inherit;
+}
+
+button { margin-top: 6px; background: #166756; color: white; border-color: transparent; }
+button:enabled { cursor: pointer; }
+#status:empty { display: none; }

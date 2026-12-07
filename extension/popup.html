@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Localização Local</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="settings.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Localização Local</h1>
+    <p id="site">Identificando site…</p>
+  </header>
+  <form id="settings">
+    <fieldset id="fields" disabled>
+      <label class="toggle"><input id="enabled" type="checkbox"> Simular neste site</label>
+      <label for="preset">Localização</label>
+      <select id="preset"></select>
+      <div class="coordinates">
+        <label>Latitude <input id="latitude" type="text" inputmode="decimal" required></label>
+        <label>Longitude <input id="longitude" type="text" inputmode="decimal" required></label>
+      </div>
+      <button type="submit">Salvar e recarregar</button>
+    </fieldset>
+  </form>
+  <p id="status" role="status"></p>
+</body>
+</html>
