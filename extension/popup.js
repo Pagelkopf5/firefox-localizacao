@@ -39,10 +39,10 @@ async function initialize() {
   const url = new URL(tab.url);
   const key = siteKey(url.origin);
   document.querySelector("#site").textContent = url.host;
-  const stored = (await browser.storage.local.get(key))[key];
-  preset.value = stored?.preset ?? "bc";
-  enabled.checked = stored?.enabled ?? false;
-  showCoordinates(stored ?? cities.bc);
+  const config = (await browser.storage.local.get(key))[key] ?? defaultSettings;
+  preset.value = config.preset;
+  enabled.checked = config.enabled;
+  showCoordinates(config);
   fields.disabled = false;
 
   form.addEventListener("submit", async (event) => {

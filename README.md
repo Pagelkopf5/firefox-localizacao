@@ -1,6 +1,6 @@
 # Localização Local
 
-Extensão pessoal para Firefox. Simula latitude e longitude na Geolocation API do site configurado.
+Extensão pessoal para Firefox. Simula latitude e longitude na Geolocation API dos sites compatíveis.
 
 ## Instalação permanente sem assinatura
 
@@ -13,9 +13,9 @@ A preferência de assinatura vale para todo o perfil do Firefox. Para testar sem
 
 ## Uso
 
-Abra o site, clique no botão da extensão, marque **Simular neste site** e salve. O botão recarrega a página. Desmarque e salve para voltar à localização normal. As preferências ficam armazenadas por origem (protocolo, domínio e porta).
+A simulação começa ligada nos sites compatíveis, inclusive na primeira visita. Para mudar a localização ou desligar a simulação em um site, abra a extensão, ajuste os campos e clique em **Salvar e recarregar**. As preferências que você já salvou continuam valendo por origem (protocolo, domínio e porta).
 
-Balneário Camboriú vem selecionada por padrão. Também é possível escolher São Paulo, Curitiba, Florianópolis ou editar as coordenadas. Cada cidade usa um ponto de referência aproximado. A simulação começa desligada em cada site novo.
+Balneário Camboriú vem selecionada por padrão. Também é possível escolher São Paulo, Curitiba, Florianópolis ou editar as coordenadas. Cada cidade usa um ponto de referência aproximado.
 
 A extensão atua na API JavaScript de geolocalização da página principal em contexto seguro. A localização estimada por IP e as páginas restritas pelo Firefox seguem o comportamento normal do navegador.
 

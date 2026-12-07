@@ -8,7 +8,7 @@
   const prototype = window.wrappedJSObject.Geolocation.prototype;
   const key = siteKey(location.origin);
   const settings = browser.storage.local.get(key).then(
-    (items) => items[key] ?? { enabled: false },
+    (items) => items[key] ?? defaultSettings,
     () => null
   );
   const watches = new Map();

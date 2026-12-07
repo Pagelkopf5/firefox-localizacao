@@ -5,6 +5,8 @@ const cities = {
   fln: { name: "Florianópolis", latitude: -27.5954, longitude: -48.5480 }
 };
 
+const defaultSettings = { ...cities.bc, preset: "bc", enabled: true };
+
 function siteKey(origin) {
   return "site:" + origin;
 }
